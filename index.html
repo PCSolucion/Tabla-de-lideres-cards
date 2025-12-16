@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabla de Líderes - F1 Cards</title>
+    <meta name="description" content="Rotación de tarjetas de pilotos ordenadas por posición">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Titillium Web', sans-serif;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            background-color: transparent;
+        }
+
+        #card-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            opacity: 0;
+            transform: translateY(-100%);
+        }
+
+        @keyframes slideInFromTop {
+            0% {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOutToBottom {
+            0% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+        }
+
+        iframe.entering {
+            animation: slideInFromTop 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        iframe.exiting {
+            animation: slideOutToBottom 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        iframe.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 24px;
+            font-weight: 600;
+            text-align: center;
+            z-index: 1000;
+        }
+
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            margin-left: 10px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #ff0000;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="card-container">
+        <div class="loading" id="loading">Cargando pilotos...</div>
+    </div>
+    <script src="config.js"></script>
+    <script>
+        const drivers = DRIVERS_CONFIG;
+
+        let currentIndex = 0;
+        const displayDuration = 10000; // 10 seconds
+        const pauseDuration = 300000; // 5 minutes
+        const animationDuration = 1200; // 1.2 seconds
+        const container = document.getElementById('card-container');
+        const loading = document.getElementById('loading');
+        let iframes = [];
+        let isTransitioning = false;
+
+        function initializeIframes() {
+            drivers.forEach((driver, index) => {
+                const iframe = document.createElement('iframe');
+                iframe.src = `${driver.folder}/index.html`;
+                iframe.setAttribute('scrolling', 'no');
+                iframe.dataset.driverIndex = index;
+                if (index !== 0) iframe.style.display = 'none';
+                container.appendChild(iframe);
+                iframes.push(iframe);
+            });
+            if (loading) loading.style.display = 'none';
+        }
+
+        function showNextCard() {
+            if (isTransitioning) return;
+
+            // If we are at the last card, we go to pause state
+            if (currentIndex === drivers.length - 1) {
+                startPauseCycle();
+                return;
+            }
+
+            isTransitioning = true;
+            const previousIndex = currentIndex;
+            const nextIndex = currentIndex + 1;
+            const currentIframe = iframes[previousIndex];
+            const nextIframe = iframes[nextIndex];
+
+            nextIframe.style.display = 'block';
+            nextIframe.classList.remove('active', 'exiting');
+            nextIframe.classList.add('entering');
+
+            currentIframe.classList.remove('active', 'entering');
+            currentIframe.classList.add('exiting');
+
+            setTimeout(() => {
+                currentIframe.style.display = 'none';
+                currentIframe.classList.remove('exiting');
+                nextIframe.classList.remove('entering');
+                nextIframe.classList.add('active');
+                isTransitioning = false;
+                currentIndex = nextIndex;
+
+                // Schedule next card
+                setTimeout(showNextCard, displayDuration);
+            }, animationDuration);
+        }
+
+        function startPauseCycle() {
+            isTransitioning = true;
+            const currentIframe = iframes[currentIndex];
+
+            // Animate out the last card
+            currentIframe.classList.remove('active', 'entering');
+            currentIframe.classList.add('exiting');
+
+            setTimeout(() => {
+                currentIframe.style.display = 'none';
+                currentIframe.classList.remove('exiting');
+                isTransitioning = false;
+
+                // Wait for pause duration then restart
+                setTimeout(restartCycle, pauseDuration);
+            }, animationDuration);
+        }
+
+        function restartCycle() {
+            if (isTransitioning) return;
+            isTransitioning = true;
+
+            currentIndex = 0;
+            const nextIframe = iframes[currentIndex];
+
+            nextIframe.style.display = 'block';
+            nextIframe.classList.remove('active', 'exiting');
+            nextIframe.classList.add('entering');
+
+            setTimeout(() => {
+                nextIframe.classList.remove('entering');
+                nextIframe.classList.add('active');
+                isTransitioning = false;
+
+                // Schedule next card
+                setTimeout(showNextCard, displayDuration);
+            }, animationDuration);
+        }
+
+        window.addEventListener('load', () => {
+            initializeIframes();
+            setTimeout(() => {
+                if (iframes.length > 0) {
+                    iframes[0].classList.add('active');
+                    // Start the loop
+                    setTimeout(showNextCard, displayDuration);
+                }
+            }, 500);
+        });
+    </script>
+</body>
+
+</html>

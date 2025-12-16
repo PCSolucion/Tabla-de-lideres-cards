@@ -1,0 +1,325 @@
+:root {
+    /* ===== DRIVER SPECIFIC COLORS (Easy to customize for other drivers) ===== */
+    --driver-primary-color: #03C4A7;
+    /* Mercedes Turquoise - Main team color */
+    --driver-secondary-color: #03C4A7;
+    /* Mercedes Turquoise - Accent color */
+    --driver-number-opacity: 0.15;
+    /* Transparency of driver number */
+    --driver-number: '16';
+    /* Driver number */
+
+    /* ===== GENERAL UI COLORS ===== */
+    --bg-primary: #0a0a0f00;
+    --text-primary: #FFFFFF;
+
+    /* ===== SPACING ===== */
+    --spacing-xs: 0.5rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+
+    /* ===== BORDER RADIUS ===== */
+    --radius-lg: 24px;
+}
+
+/* ===== FONTS ===== */
+@font-face {
+    font-family: 'Formula1 Display Bold';
+    src: url('../assets/fonts/Formula1-Bold_web_0.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Formula1 Display Regular';
+    src: url('../assets/fonts/Formula1-Regular_web_0.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Titillium Web', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: transparent;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-md);
+    overflow-x: hidden;
+    position: relative;
+}
+
+.container {
+    display: flex;
+    gap: var(--spacing-lg);
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    max-width: 1400px;
+    position: relative;
+    z-index: 1;
+}
+
+.driver-card {
+    position: relative;
+    width: 594px;
+    max-width: 594px;
+    height: 320px;
+    background: linear-gradient(135deg, var(--driver-primary-color) 0%, var(--driver-secondary-color) 100%);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.card-bg-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+        repeating-linear-gradient(45deg,
+            transparent,
+            transparent 20px,
+            rgba(0, 0, 0, 0.05) 20px,
+            rgba(0, 0, 0, 0.05) 40px);
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.driver-number-bg {
+    position: absolute;
+    font-size: 308px;
+    font-weight: 700;
+    font-family: 'Formula1 Display Bold', 'Impact', 'Arial Black', sans-serif;
+    color: rgba(255, 255, 255, var(--driver-number-opacity));
+    line-height: 1;
+    bottom: -33px;
+    left: 68%;
+    transform: translateX(-50%);
+    user-select: none;
+    pointer-events: none;
+    text-shadow: 0 0 40px rgba(0, 0, 0, 0.2);
+}
+
+.top-section {
+    position: relative;
+    z-index: 3;
+    padding: var(--spacing-md);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.ferrari-logo {
+    width: 50px;
+    height: 50px;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+}
+
+.ferrari-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.separator {
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--text-primary);
+    opacity: 0.5;
+    margin: 0 var(--spacing-xs);
+}
+
+.driver-name {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.first-name {
+    font-size: 2rem;
+    font-weight: 400;
+    font-family: 'Formula1 Display Regular', 'Helvetica Neue', Arial, sans-serif;
+    color: var(--text-primary);
+    letter-spacing: 1px;
+    text-transform: capitalize;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.last-name {
+    font-size: 1.2rem;
+    font-weight: 400;
+    font-family: 'Formula1 Display Regular', 'Helvetica Neue', Arial, sans-serif;
+    color: var(--text-primary);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    line-height: 1;
+}
+
+.points-section {
+    position: absolute;
+    top: var(--spacing-lg);
+    left: var(--spacing-md);
+    z-index: 3;
+    display: flex;
+    align-items: baseline;
+    gap: var(--spacing-xs);
+    margin-top: 190px;
+}
+
+.points-value {
+    font-size: 3rem;
+    font-weight: 700;
+    font-family: 'Formula1 Display Bold', 'Impact', 'Arial Black', sans-serif;
+    color: var(--text-primary);
+    line-height: 1;
+    text-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+.points-label {
+    font-size: 1.377rem;
+    font-weight: 400;
+    font-family: 'Formula1 Display Regular', 'Helvetica Neue', Arial, sans-serif;
+    color: var(--text-primary);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    margin-bottom: 12px;
+}
+
+.driver-image-container {
+    position: absolute;
+    right: -20px;
+    bottom: 0;
+    z-index: 2;
+    width: 337px;
+    height: 337px;
+    pointer-events: none;
+}
+
+.image-glow {
+    display: none;
+}
+
+.driver-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom right;
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.6));
+}
+
+.card-shine {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg,
+            transparent 30%,
+            rgba(255, 255, 255, 0.1) 50%,
+            transparent 70%);
+    pointer-events: none;
+    z-index: 4;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .container {
+        gap: var(--spacing-md);
+    }
+
+    .driver-card {
+        width: 100%;
+        max-width: 100%;
+        height: 280px;
+    }
+
+    .driver-number-bg {
+        font-size: 220px;
+        bottom: -22px;
+    }
+
+    .driver-image-container {
+        width: 277px;
+        height: 277px;
+        right: -10px;
+    }
+
+    .points-value {
+        font-size: 3.4rem;
+    }
+
+    .last-name {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .driver-card {
+        height: 240px;
+    }
+
+    .driver-number-bg {
+        font-size: 165px;
+        bottom: -17px;
+    }
+
+    .driver-image-container {
+        width: 218px;
+        height: 218px;
+    }
+
+    .points-section {
+        margin-top: 60px;
+    }
+
+    .points-value {
+        font-size: 2.55rem;
+    }
+
+    .points-label {
+        font-size: 1.071rem;
+    }
+
+    .separator {
+        font-size: 1.5rem;
+    }
+}
+
+/* ===== EXAMPLE: How to customize for another driver ===== */
+/*
+For Max Verstappen (Red Bull Racing):
+:root {
+    --driver-primary-color: #0600EF;
+    --driver-secondary-color: #1E41FF;
+    --driver-number-opacity: 0.15;
+    --driver-number: '1';
+}
+
+For Lewis Hamilton (Mercedes):
+:root {
+    --driver-primary-color: #00D2BE;
+    --driver-secondary-color: #00A19C;
+    --driver-number-opacity: 0.15;
+    --driver-number: '44';
+}
+
+For Lando Norris (McLaren):
+:root {
+    --driver-primary-color: #FF8700;
+    --driver-secondary-color: #FF8700;
+    --driver-number-opacity: 0.15;
+    --driver-number: '4';
+}
+*/

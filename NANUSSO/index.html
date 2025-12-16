@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 Driver Card - Racing Bulls</title>
+    <meta name="description"
+        content="Interactive F1 driver card featuring Charles Leclerc with real-time stats and premium design">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="driver-card" id="driverCard">
+            <!-- Background elements -->
+            <div class="card-bg-pattern"></div>
+            <div class="driver-number-bg">13º</div>
+
+            <!-- Top section with Racing Bulls logo and name -->
+            <div class="top-section">
+                <div class="ferrari-logo">
+                    <img src="assets/images/racing-bulls-logo.png" alt="Racing Bulls Logo">
+                </div>
+                <span class="separator">|</span>
+                <div class="driver-name">
+                    <span class="first-name">Nanusso</span>
+                    <span class="last-name">VIP</span>
+                </div>
+            </div>
+
+            <!-- Points section -->
+            <div class="points-section">
+                <div class="points-value" data-points="98">289</div>
+                <div class="points-label">EXP.</div>
+            </div>
+
+            <!-- Driver image -->
+            <div class="driver-image-container">
+                <div class="image-glow"></div>
+                <img src="assets/images/driver.png" alt="Charles Leclerc" class="driver-image" id="driverImage">
+            </div>
+
+            <!-- Decorative elements -->
+            <div class="card-shine"></div>
+
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
